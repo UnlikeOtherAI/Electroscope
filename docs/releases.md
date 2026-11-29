@@ -38,7 +38,7 @@ Environment variables:
 - `WINDOWS_ARTIFACT_SIGNING_ENDPOINT`, `WINDOWS_ARTIFACT_SIGNING_ACCOUNT`, `WINDOWS_ARTIFACT_SIGNING_PROFILE`.
 - `WINDOWS_SIGNER_EKU`: the profile-specific enhanced key usage.
 
-Electroscope uses its own Azure managed identity, federated only to `repo:UnlikeOtherAI/Electroscope:environment:release`, with the certificate-profile signer role on the existing profile. It does not reuse Nessie's federated identity or alter Nessie's release environments. Windows private signing keys are held by Azure; no PFX is required.
+Electroscope uses its own Azure managed identity, federated only to `repo:UnlikeOtherAI@253458965/Electroscope@1440946060:environment:release`, with the certificate-profile signer role on the existing profile. It does not reuse Nessie's federated identity or alter Nessie's release environments. Windows private signing keys are held by Azure; no PFX is required.
 
 Keys are configured through GitHub environment secrets, never through committed files or workflow logs. The Mac runner writes the notarization key to a temporary owner-only file and removes it when the job finishes. Electron Builder imports the certificate into a temporary keychain.
 
